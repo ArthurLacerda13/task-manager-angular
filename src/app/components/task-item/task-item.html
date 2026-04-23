@@ -1,0 +1,23 @@
+<div draggable="true" (dragstart)="onDragStart($event)" (dragend)="onDragEnd($event)" class="p-3 border rounded bg-white shadow-sm hover:shadow-md transition-shadow">
+  <div class="flex items-start justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <span class="dot" [class]="service.getProximityColor(task.due)"></span>
+      <div>
+        <div class="font-semibold text-slate-800">{{ task.title }}</div>
+        <div class="text-xs text-slate-500 italic">Prazo: {{ task.due }}</div>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button (click)="service.setEditing(task)" class="text-xs text-slate-500 mr-2">Editar</button>
+      <button (click)="service.deleteTask(task.id)" class="text-slate-400 hover:text-red-500 text-lg">×</button>
+    </div>
+  </div>
+  @if (task.desc) {
+    <p class="mt-2 text-sm text-slate-600 line-clamp-2">{{ task.desc }}</p>
+  }
+  <div class="mt-3 flex justify-between items-center">
+    <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 uppercase font-bold">
+      {{ task.level }}
+    </span>
+  </div>
+</div>

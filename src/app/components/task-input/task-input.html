@@ -1,0 +1,30 @@
+<div class="mb-6 flex items-center justify-between">
+  <p class="text-slate-600">Adicione novas tarefas pelo botão <span class="font-semibold">+</span>.</p>
+  <button (click)="showModal.set(true)" class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl hover:bg-indigo-700 shadow-lg">+</button>
+</div>
+
+@if (showModal()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" (click)="showModal.set(false)"></div>
+    <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-lg p-6">
+      <h2 class="text-xl font-bold mb-4 text-slate-800">{{ taskService.editing() ? 'Editar Tarefa' : 'Nova Tarefa' }}</h2>
+      <form class="space-y-4">
+        <input name="title" type="text" placeholder="Título da tarefa" class="w-full p-2 border rounded-lg" [ngModel]="title()" (ngModelChange)="title.set($event)">
+        <div class="grid grid-cols-2 gap-4">
+          <input name="due" type="date" class="p-2 border rounded-lg" [ngModel]="due()" (ngModelChange)="due.set($event)">
+          <select name="level" class="p-2 border rounded-lg" [ngModel]="level()" (ngModelChange)="level.set($event)">
+            <option value="low">Baixo</option>
+            <option value="medium">Médio</option>
+            <option value="high">Alto</option>
+          </select>
+        </div>
+        <textarea name="desc" placeholder="Descrição..." class="w-full p-2 border rounded-lg" rows="3" [ngModel]="desc()" (ngModelChange)="desc.set($event)"></textarea>
+        <button type="button" 
+                (click)="save()"
+                class="w-full bg-indigo-600 text-white py-2 rounded-lg font-bold hover:bg-indigo-700">
+          Salvar Tarefa
+        </button>
+      </form>
+    </div>
+  </div>
+}
